@@ -1,26 +1,376 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>logic-glow-portfolio</title>
-    <meta name="description" content="Lovable Generated Project" />
-    <meta name="author" content="Lovable" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09618a">
+<title>Anfas KP · AI &amp; Software Engineer</title>
+<meta name="description" content="Explore Anfas KP’s interactive portfolio. Technical Lead at ZLAQA AI Labs, building speech AI, voice agents and full-stack software in Kerala, India.">
+<link rel="icon" href="/art/mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="/art/hill.webp" media="(aspect-ratio > 9/10)" fetchpriority="high">
+<link rel="preload" as="font" href="/fonts/Inter_400Regular.woff" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/suite.css">
+<link rel="stylesheet" href="/arcade.css">
+<link rel="stylesheet" href="/journey.css">
+<link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/contact.css">
+<link rel="stylesheet" href="/apps.css">
+<script defer src="/content.js"></script>
+<script defer src="/suite.js"></script>
+<script defer src="/echo.js"></script>
+<script defer src="/rush.js"></script>
+<script defer src="/objects.js"></script>
+<script defer src="/workdesk.js"></script>
+<script defer src="/contact.js"></script>
+<script defer src="/studio.js"></script>
+<script defer src="/journey.js"></script>
+</head>
+<body>
+<svg class="definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+ <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.4c.57.1.78-.25.78-.55v-2.14c-3.18.7-3.85-1.36-3.85-1.36-.52-1.33-1.27-1.68-1.27-1.68-1.05-.7.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.26-5.22-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.3 3.16 1.18a10.99 10.99 0 0 1 5.74 0C17.1 5.27 18.07 5.58 18.07 5.58c.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.38-5.25 5.67.42.36.78 1.05.78 2.14v3.14c0 .3.2.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+ <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 .9h18c1.2 0 2.1.9 2.1 2.1v18c0 1.2-.9 2.1-2.1 2.1H3c-1.2 0-2.1-.9-2.1-2.1V3C.9 1.8 1.8.9 3 .9ZM4.4 9.3v10.4h3.3V9.3zm1.66-5.1a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM10 9.3v10.4h3.25v-5.14c0-1.36.28-2.64 1.94-2.64 1.64 0 1.68 1.52 1.68 2.72v5.06h3.22v-5.71c0-2.8-.6-4.95-3.87-4.95-1.56 0-2.61.86-3.06 1.67h-.04V9.3z"/></symbol>
+ <symbol id="paper" viewBox="0 0 24 24"><path d="M13.5 2.5H6A2 2 0 0 0 4 4.5v15A2 2 0 0 0 6 21.5h12a2 2 0 0 0 2-2v-11zM13 3v6h6M8 13h7m-7 4h5"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="2.5" y="2.5" width="8" height="8" rx="1.7"/><rect x="13.5" y="2.5" width="8" height="8" rx="1.7"/><rect x="2.5" y="13.5" width="8" height="8" rx="1.7"/><rect x="13.5" y="13.5" width="8" height="8" rx="1.7"/></g></symbol>
+ <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.6q8 3 16 0M4 17.4q8-3 16 0"/></symbol>
+ <symbol id="add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+ <symbol id="listen" viewBox="0 0 30 24"><path stroke-width="2.3" d="M2 10v4m4-7v10m4-14v18m4-13v8m4-11v14m4-10v6m4-4v2"/></symbol>
 
-    <meta property="og:title" content="logic-glow-portfolio" />
-    <meta property="og:description" content="Lovable Generated Project" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@lovable_dev" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-  </head>
-
-  <body>
-    <div id="root"></div>
-    <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
-    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+ <symbol id="face" viewBox="0 0 32 26"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M4 0h24v2h2v2h2v18h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2zM5 3v2H3v16h2v2h22v-2h2V5h-2V3zM9 7h3v6H9zm11 0h3v6h-3zM9 15h3v2h8v-2h3v3h-2v2H11v-2H9z"/></symbol>
+ <symbol id="loupe" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+ <symbol id="soundwave" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-15v12m4-9v6"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+ <symbol id="enter" viewBox="0 0 24 24"><path d="M20 5v10H4m6-6-6 6 6 6"/></symbol>
+</svg>
+<a href="#projects" class="skip">Skip to projects</a>
+<header>
+ <a class="brand" href="#home" aria-label="Anfas KP home"><svg class="icon"><use href="#face"/></svg>Anfas KP</a>
+ <nav class="route" aria-label="Sections">
+  <a href="#home">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
+ </nav>
+ <div class="navright">
+  <button id="ambience" aria-pressed="false" aria-label="Ambient sound"><span class="levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="sound-label">Sound off</span></button>
+  <button id="menu-trigger" aria-expanded="false" aria-controls="nav"><span>Menu</span><b></b></button>
+ </div>
+ <nav id="nav" hidden aria-label="Portfolio">
+   <a href="#home">Intro</a><a href="#desktop">Desktop</a><a href="#projects">Projects</a>
+   <a href="#experience">Experience</a><a href="#about">About me</a><a href="#vekto">Vekto Art</a>
+   <button data-open="pause">Speech demo</button><button data-game>Signal Rush</button>
+   <a href="#contact">Contact</a><a href="Anfas-KP.pdf" target="_blank" rel="noopener">Résumé <svg class="icon"><use href="#paper"/></svg></a>
+ </nav>
+</header>
+<main>
+<section id="home" aria-label="Anfas KP’s interactive portfolio">
+ <div class="viewport">
+  <div class="desktop" inert>
+   <div class="desktop-bg"></div>
+   <div class="welcome">
+    <h2>Hi, I’m <em>Anfas.</em></h2>
+    <p>Technical Lead at ZLAQA AI Labs</p>
+    <form class="ask" role="search">
+     <label for="query" class="sr">Ask about Anfas’s projects, skills or experience</label>
+     <input id="query" maxlength="200" autocomplete="off" placeholder="Ask about my work…">
+     <div class="ask-row">
+      <span><svg class="icon"><use href="#face"/></svg>Portfolio Q&amp;A</span>
+      <button type="submit" class="send" aria-label="Ask question"><svg class="icon"><use href="#enter"/></svg></button>
+     </div>
+    </form>
+    <div class="shortcuts">
+     <button data-question="What have you built with speech AI?">Speech AI</button>
+     <button data-question="What’s your tech stack?">Tech stack</button>
+     <a href="Anfas-KP.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+   </div>
+  </div>
+  <div class="white-room" aria-hidden="true"></div>
+  <div class="camera">
+   <div class="landscape">
+    <picture><source media="(max-aspect-ratio: 9/10)" srcset="/art/portrait.webp"><img class="plate" src="/art/hill.webp" width="1672" height="941" alt="A vintage computer in a mountain meadow" fetchpriority="high"></picture>
+    <div class="flock" aria-hidden="true"></div>
+    <div class="motes" aria-hidden="true"></div>
+    <button class="tube" aria-label="Enter portfolio">
+     <span class="scan"></span>
+     <span class="screen">
+      <svg class="pixel" viewBox="0 0 40 35" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 1h30v2h2v2h2v23h-2v2h-2v2H23v3h-6v-3H5v-2H3v-2H1V5h2V3h2zM6 4v2H4v21h2v2h28v-2h2V6h-2V4Z"/><path class="eyes" fill="currentColor" d="M11 9h4v8h-4zm14 0h4v8h-4z"/><path fill="currentColor" d="M11 20h4v2h10v-2h4v3h-3v2H14v-2h-3z"/></svg>
+      <span class="name">Anfas KP</span>
+      <span class="job">AI &amp; Software Engineer</span>
+     </span>
+    </button>
+    <span class="led"></span>
+   </div>
+  </div>
+  <h1 class="sr">Anfas KP, AI and Software Engineer</h1>
+  <div class="enter-wrap"><button class="enter" type="button"><span class="mouse"></span><span class="wide">Scroll to enter</span><span class="touch">Swipe to enter</span></button></div>
+  <div class="launch-copy" aria-hidden="true">Open an app or keep scrolling</div>
+ </div>
+ <div id="desktop" aria-hidden="true"></div>
+</section>
+<section id="projects" aria-label="Selected work">
+ <div class="appview">
+  <div class="late-desk">
+   <picture><source media="(max-aspect-ratio:9/10)" srcset="/art/mobile.webp"><img src="/art/laptop.webp" alt="A laptop lit by a blue desk lamp beside a steaming mug"></picture>
+   <div class="work-screen">
+    <div class="launchpad">
+     <h2 id="work">Selected <span class="sr">work</span>
+      <svg viewBox="0 0 37 7" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h2v5h1V3h1V2h1v1h1v2h1V0h2v6H8v1H6V6H5V5H4v1H3v1H1V6H0Z M11 0h6v1h1v5h-1v1h-6V6h-1V1h1Zm1 1.5v4h4v-4Z M19 0h7v1h1v3h-2v1h1v1h1v1h-3V6h-1V5h-2v2h-2Zm2 1.5V3h4V1.5Z M28 0h2v3h2V2h1V1h1V0h3v1h-1v1h-1v1h-1v1h1v1h1v1h1v1h-3V6h-1V5h-1V4h-2v3h-2Z"/></svg>
+     </h2>
+     <nav class="project-fan" aria-label="Launch a project"></nav>
+     <span class="fan-name">Choose an app</span>
+    </div>
+    <div class="project-os" hidden>
+     <div class="appbar"><svg class="icon"><use href="#face"/></svg>Projects <span></span><b></b></div>
+     <div class="preview-app"></div>
+     <nav class="project-dock" aria-label="Project apps"></nav>
+    </div>
+   </div>
+  </div>
+  <div class="work-vignette"></div>
+  <div class="work-copy" hidden tabindex="-1"></div>
+  <div class="project-footer">
+   <button class="go-project"><span class="mouse" aria-hidden="true"></span><span>Scroll to explore</span></button>
+   <div class="unlock"><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="visits" aria-live="polite"></span><button data-game>Arcade</button></div>
+   <div class="work-pager" hidden><button class="prev-project" aria-label="Previous project"><svg class="icon"><use href="#back"/></svg></button><button class="all-projects" aria-label="All projects"><svg class="icon"><use href="#grid"/></svg><span>All projects</span></button><button class="next-project" aria-label="Next project"><svg class="icon"><use href="#back"/></svg></button></div>
+   <a class="next-area" href="#experience">Experience</a>
+  </div>
+ </div>
+</section>
+<section class="journey" id="experience" aria-label="Experience, about Anfas and contact">
+ <div id="about" aria-hidden="true"></div>
+ <div id="vekto" aria-hidden="true"></div>
+ <div id="edits" aria-hidden="true"></div>
+ <div id="contact" aria-hidden="true"></div>
+ <div class="journey-view">
+  <div class="studio" hidden>
+   <div class="workroom">
+    <img width="1672" height="941" alt="A ginger cat beside a teal computer in a lamplit study, with rain on the windows." class="room-photo" src="/art/studio.webp" decoding="async">
+    <div class="rain-glass" aria-hidden="true"></div>
+    <div class="lamp-halo" aria-hidden="true"></div>
+    <div class="mac-display">
+     <button class="cap-shot" type="button" aria-pressed="true" aria-label="Sunglasses" title="Toggle sunglasses">
+      <img src="/art/cap.webp" width="1448" height="1086" alt="Anfas KP in a sky-blue cap and black shirt">
+      <svg class="shades" viewBox="0 0 1448 1086" aria-hidden="true">
+       <defs>
+        <linearGradient id="polar" x1="20%" x2="40%" y1="0" y2="1">
+         <stop stop-color="#354655"/><stop offset=".22" stop-color="#223040"/><stop offset=".42" stop-color="#101928"/><stop offset="1" stop-color="#060811"/>
+        </linearGradient>
+        <g id="lens">
+         <path fill="#111319" d="M531 377 Q583 361 660 373 Q690 377 715 388 L733 387 L734 415 Q720 411 710 429 C699 469 683 491 626 491 C568 491 552 469 545 423 Q544 413 532 409 Z"/>
+         <path fill="url(#polar)" stroke="#04080a" stroke-width="5" d="M562 405 C565 379 687 378 697 409 Q701 435 678 463 C666 481 604 484 585 469 Q566 453 562 405"/>
+         <path fill="none" stroke="#aaaeb5" stroke-width="2.5" opacity=".8" d="M539 381 Q594 367 658 378"/>
+         <path fill="#b7c7d0" opacity=".22" d="M578 398 L624 391 612 424 583 417 Z M631 391 L645 392 633 426 618 424 Z"/>
+         <path stroke="#ccc4b8" stroke-width="4" stroke-linecap="round" d="m542 391 11 -1"/>
+        </g>
+       </defs>
+       <use href="#lens"/><use href="#lens" transform="translate(1448 0) scale(-1 1)"/>
+      </svg>
+      <span class="shade-tip" aria-hidden="true"></span>
+     </button>
+     <div class="career-wall">
+      <div class="role-window">
+       <div class="role-chrome"><i></i><strong></strong><span></span></div>
+       <div class="exhibit"><canvas class="object" role="img" aria-label="Studio microphone"></canvas></div>
+       <span class="role-name"></span>
+      </div>
+      <nav class="mac-dock career-dock" aria-label="Experience apps">
+      <button type="button" data-stop="0" aria-label="ZLAQA"><span class="app-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 11v2m4-6v10m4-14v18m4-16v14m4-10v6"/></svg></span></button>
+      <button type="button" data-stop="1" aria-label="HexSoftwares"><span class="app-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M5 19v-4m7 4V9m7 10V4" stroke-width="4"/></svg></span></button>
+      <button type="button" data-stop="2" aria-label="Codec"><span class="app-icon"><svg class="icon" viewBox="0 0 24 24"><path d="m12 4-8 14h16Z"/><g fill="currentColor"><circle cx="12" cy="4" r="3"/><circle cx="4" cy="18" r="3"/><circle cx="20" cy="18" r="3"/></g></svg></span></button>
+      <button type="button" data-stop="3" aria-label="Manha"><span class="app-icon"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg></span></button>
+      <button type="button" data-stop="4" aria-label="Cyberia"><span class="app-icon"><svg class="icon" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg></span></button>
+      </nav>
+     </div>
+     <a class="insta-window" href="https://www.instagram.com/vekto.art/" target="_blank" rel="noopener noreferrer" hidden>
+      <img src="/art/vekto.webp" alt="Vekto Art on Instagram, with football posters of Messi, Ronaldo and Neymar. Open the live profile.">
+     </a>
+     <button class="cut-window" type="button" aria-label="Switch between poster and video edit" aria-pressed="false" hidden><span class="film-still"></span><span class="cut-caption">Video edit</span><span class="timeline"></span></button>
+     <div class="menubar" aria-hidden="true"><svg class="icon"><use href="#face"/></svg><b>Anfas KP</b><span>Studio</span><svg class="icon"><use href="#soundwave"/></svg><time></time></div>
+     <a class="cv-file" title="View résumé" href="Anfas-KP.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#paper"/></svg>Résumé</a>
+     <nav class="mac-dock" aria-label="Studio apps">
+      <button data-stop="6" aria-label="My roots"><span class="app-icon mac-profile"><svg class="icon"><use href="#face"/></svg></span></button>
+      <button data-stop="7" aria-label="Vekto Art"><span class="app-icon mac-insta"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17" cy="7" r=".7" fill="currentColor"/></svg></span></button>
+      <button data-stop="8" aria-label="AI edits"><span class="app-icon mac-film"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 7h20M5 3l3 4m3-4 3 4m3-4 3 4M10 11l5 3-5 3z"/></svg></span></button>
+      <a href="#projects" aria-label="Projects"><span class="app-icon folder"><b></b></span></a>
+      <button data-game aria-label="Signal Rush"><span class="app-icon arcade"><svg viewBox="0 0 64 64"><path fill="#faf7ff" d="M25 16h14q14-2 18 21c5 19-6 20-13 12l-5-7H25l-5 7c-7 8-18 7-13-12q4-23 18-21"/><path stroke="#443175" stroke-width="5" stroke-linecap="round" d="M20 24v12m-6-6h12"/><circle cx="42" cy="33" r="4" fill="#f35778"/><circle cx="49" cy="25" r="4" fill="#3282fa"/></svg></span></button>
+      <a href="#contact" aria-label="Contact"><span class="app-icon mail"><svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="36" rx="6" fill="white"/><path d="M6 17l24 18q2 2 4 0l24-18" stroke="#3481ef" stroke-width="3" fill="none"/></svg></span></a>
+     </nav>
+    </div>
+   </div>
+   <div class="room-fade" aria-hidden="true"></div>
+   <svg class="mac-sign" viewBox="0 0 424 286" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke-width="8"><path pathLength="1" d="M91 102 Q82 67 85 25 Q105 52 120 67 Q132 39 155 21 Q151 62 159 99"/><path pathLength="1" d="M180 83 C199 81 222 57 200 53 C178 49 163 112 203 99 L218 88"/><path pathLength="1" d="M237 81 C256 80 278 53 258 52 C234 50 220 109 256 97 Q265 94 273 86"/><path pathLength="1" d="M304 22 Q292 121 330 89 M278 55 L331 49"/></g>
+    <g stroke-width="11"><path pathLength="1" d="M22 239 Q39 153 73 130 Q89 178 104 238 M14 207 Q57 190 107 190"/><path pathLength="1" d="M131 168 Q133 207 140 237 C139 187 178 135 181 194 Q183 233 196 229"/><path pathLength="1" d="M234 244 C226 201 213 124 246 124 Q258 125 250 148 M205 186 L261 177"/><path pathLength="1" d="M321 180 C301 146 254 217 280 233 C302 245 324 189 323 170 Q318 235 337 231"/><path pathLength="1" d="M399 170 C374 150 337 188 373 199 Q417 211 387 230 Q369 240 354 223"/></g>
+    <g stroke-width="5"><path pathLength="1" d="M61 269 Q222 241 374 261"/><path pathLength="1" d="M368 53 Q369 73 385 76 Q367 80 365 100 Q364 82 350 78 Q366 73 368 53 Z"/></g>
+   </svg>
+  </div>
+  <div class="chapters" tabindex="-1">
+   <article data-label="ZLAQA" data-model="Studio microphone">
+    <div class="byline">Experience <span>2026 – Present</span></div>
+    <h2>ZLAQA AI <em>Labs</em></h2>
+    <h3>Technical Lead</h3>
+    <p>My team builds speech tools for people who stammer and their clinicians. I design the Django backend, evaluate Gemini for clinical reports, review code and lead releases.</p>
+    <p class="stack-line">PostgreSQL · Celery · Redis · React · Next.js</p>
+   </article>
+   <article data-label="HexSoftwares" data-model="Rising columns">
+    <div class="byline">Experience <span>2026</span></div>
+    <h2>Hex<em>Softwares</em></h2>
+    <h3>Data Science Internship</h3>
+    <p>During this virtual internship, I cleaned datasets in Python, looked for patterns and trained machine learning models. I used charts and reports to explain what the models found.</p>
+   </article>
+   <article data-label="Codec" data-model="Connected neural network">
+    <div class="byline">Experience <span>2026</span></div>
+    <h2>Codec <em>Technologies</em></h2>
+    <h3>AI Internship · India</h3>
+    <p>At Codec Technologies India, I prepared training data and built neural networks in TensorFlow. I reviewed how each model performed to decide what to change in the next training run.</p>
+   </article>
+   <article data-label="Manha" data-model="Floating data storage disks">
+    <div class="byline">Experience <span>2025 – 2026</span></div>
+    <h2>Manha <em>Facility Management</em></h2>
+    <h3>Data Scientist</h3>
+    <p>I analysed more than 50,000 operational records with pandas and NumPy. My colleagues and I defined what to predict, built features from the data and deployed machine learning models.</p>
+   </article>
+   <article data-label="Cyberia" data-model="Desktop computer with a code symbol">
+    <div class="byline">Experience <span>2025</span></div>
+    <h2>Cyberia <em>Softwares</em></h2>
+    <h3>Software Development</h3>
+    <p>I built web applications in Django and MySQL. During team sprints, I traced bugs through existing backend code and worked with other developers to fix them.</p>
+   </article>
+   <article class="mac-start" data-label="Meet Anfas" data-model="Anfas KP in a blue cap on a vintage Mac">
+    <h2>Meet Anfas</h2>
+    <div class="desk-still" role="img" aria-label="Anfas in a blue cap on the screen of a teal Mac beside a ginger cat."><img alt="" src="/art/cap.webp" width="1448" height="1086"></div>
+   </article>
+   <article data-label="My roots" data-model="Anfas KP in a blue cap">
+    <div class="byline">About me <span>Kerala, India</span></div>
+    <h2>Hi, I’m <em>Anfas.</em></h2>
+    <h3>From physics to software</h3>
+    <p>I studied physics at the University of Calicut. Sound gave me a way to bring that background into software. I earned a diploma in AI and I’m now pursuing an MCA at Yenepoya University.</p>
+   </article>
+   <article data-label="Vekto Art" data-model="Vekto Art Instagram profile">
+    <div class="byline">About me <span>Football design</span></div>
+    <h2>Vekto <em>Art.</em></h2>
+    <img class="flat-shot" src="/art/vekto.webp" alt="The @vekto.art Instagram profile and football poster grid">
+    <p>When a goal stays with me after the final whistle, I turn it into a poster. I run <a class="under" href="https://www.instagram.com/vekto.art/" target="_blank" rel="noopener">@vekto.art</a> on Instagram, where I share player portraits, matchday graphics and football edits.</p>
+   </article>
+   <article data-label="AI edits" data-model="Anfas behind the camera">
+    <div class="byline">About me <span>AI tools &amp; video</span></div>
+    <h2>After <em>hours.</em></h2>
+    <img class="flat-shot" src="/art/maker.webp" alt="Anfas making football art and shooting a video">
+    <p>I like trying new AI tools on a single idea. I’ll design a poster, turn it into a few moving shots and cut them into a short video. My favourite part is getting the cut to land right on the beat.</p>
+   </article>
+   <div class="journey-actions">
+    <a class="paper-link" href="Anfas-KP.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#paper"/></svg>View résumé</a>
+    <a class="paper-link" href="#projects">Projects</a>
+    <a class="paper-link visit-vekto" href="https://www.instagram.com/vekto.art/" target="_blank" rel="noopener">Open @vekto.art</a>
+   </div>
+  </div>
+  <div class="trail-controls">
+   <button class="travel" type="button"><span class="mouse" aria-hidden="true"></span><span>Scroll to explore</span><span class="short-step">Next</span></button>
+   <nav class="stops" aria-label="Career timeline"></nav>
+   <nav class="stops" aria-label="About Anfas" hidden></nav>
+   <a class="next-area" href="#about">About me</a>
+  </div>
+  <section class="post" aria-labelledby="contact-title" inert>
+   <div class="dawn" aria-hidden="true"></div>
+   <div class="letter-copy">
+    <div class="byline">Contact <span>Kerala, India</span></div>
+    <h2 id="contact-title" tabindex="-1">Let’s <em>talk.</em></h2>
+    <p>Working on speech AI or building a new product? I’d love to hear what you’re making.</p>
+    <div class="email-row">
+     <a class="email" href="mailto:anfasanu178@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>anfasanu178@gmail.com</a>
+     <button type="button" class="copy-mail" id="copy-email" aria-label="Copy email address" title="Copy email address">
+      <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+      <svg class="icon done" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>
+     </button>
+     <span class="announce" role="status" aria-live="polite"></span>
+    </div>
+    <div class="contact-links">
+     <a href="https://www.linkedin.com/in/anfas--kp/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
+     <a href="https://github.com/anfas-kp" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+     <a href="https://www.instagram.com/vekto.art/" target="_blank" rel="noopener">Vekto Art</a>
+     <a href="Anfas-KP.pdf" download aria-label="Download résumé"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>Résumé</a>
+    </div>
+   </div>
+   <div class="airspace">
+    <button type="button" class="airmail" aria-label="Open postcard" aria-expanded="false">
+     <span class="letter" aria-hidden="true">
+      <span class="backing"></span>
+      <span class="lid"><span class="lining"></span></span>
+      <span class="postcard">
+       <span class="picture"><span class="tiny-face"><svg class="icon"><use href="#face"/></svg></span></span>
+      </span>
+      <span class="front"><span class="fold-west"></span><span class="fold-east"></span><span class="fold-south"></span><span class="air-border"></span></span>
+      <span class="medallion">
+       <svg viewBox="0 0 100 100" class="postmark">
+        <defs><path id="post-circle" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs>
+        <circle cx="50" cy="50" r="47" stroke-width="1.8"/><circle cx="50" cy="50" r="31"/>
+        <text><textPath href="#post-circle" textLength="224">ANFAS KP • KERALA • INDIA • </textPath></text>
+        <use href="#face" x="30" y="33" width="40" height="33"/>
+       </svg>
+      </span>
+     </span>
+    </button>
+   </div>
+   <nav class="post-nav" aria-label="Explore again">
+    <a href="#home"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9V4m0 5h5M5 9a8 8 0 1 1 0 7"/></svg>Replay intro</a>
+    <a href="#desktop"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>Desktop</a>
+   </nav>
+  </section>
+ </div>
+</section>
+</main>
+<nav class="dock" aria-label="Applications" inert>
+ <a class="app" href="#projects" aria-label="Projects"><span class="app-icon folder"><b></b></span><span>Projects</span></a>
+ <a class="app" href="#experience" aria-label="Experience"><span class="app-icon experience"><svg viewBox="0 0 64 64"><path d="M23 21v-6q0-3 3-3h12q3 0 3 3v6" fill="none" stroke="#77381a" stroke-width="5"/><rect x="7" y="19" width="50" height="36" rx="6" fill="#873c1d"/><path d="M7 25q0-6 6-6h38q6 0 6 6v9q-25 9-50 0Z" fill="#fff3c3"/><rect x="28" y="33" width="8" height="11" rx="2" fill="#efaa52"/></svg></span><span>Experience</span></a>
+ <a class="app" href="#about" aria-label="About me"><span class="app-icon profile"><svg class="icon" viewBox="0 0 32 26"><use href="#face"/></svg></span><span>About</span></a>
+ <button class="app play-rush" aria-label="Play Signal Rush"><span class="app-icon arcade"><svg viewBox="0 0 64 64"><path fill="#faf7ff" d="M25 16h14q14-2 18 21c5 19-6 20-13 12l-5-7H25l-5 7c-7 8-18 7-13-12q4-23 18-21"/><path stroke="#443175" stroke-width="5" stroke-linecap="round" d="M20 24v12m-6-6h12"/><circle cx="41" cy="33" r="3.4" fill="#ec6559"/><circle cx="48" cy="26" r="3.4" fill="#6653c4"/></svg></span><span>Arcade</span></button>
+ <a class="app" href="#contact" aria-label="Contact"><span class="app-icon mail"><svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="36" rx="6" fill="white"/><path d="M6 17l24 18q2 2 4 0l24-18" stroke="#3481ef" stroke-width="3" fill="none"/></svg></span><span>Contact</span></a>
+</nav>
+<dialog id="window" aria-labelledby="window-name">
+ <div class="frame"><div class="win-head"><button class="circle" id="previous" hidden aria-label="Back"><svg class="icon"><use href="#back"/></svg></button>
+ <span id="window-name">Anfas KP</span><button class="circle close" type="button" aria-label="Close"><svg class="icon"><use href="#add"/></svg></button></div>
+ <div class="win-body" id="panel"></div></div>
+</dialog>
+<template id="pause"><h2>What counts as a pause?</h2><p class="copy">Play a sequence of synthetic vowel sounds. Set a minimum duration to see which quiet gaps count as pauses.</p>
+  <div class="lab">
+   <canvas id="trace" role="img" aria-label="Audio waveform with highlighted pauses"></canvas>
+   <div class="limits"><span>0.0 s</span><span id="count" aria-live="polite"></span><span>6.0 s</span></div>
+   <label class="lab-top" for="threshold">Minimum pause <output id="threshold-label" for="threshold"></output></label>
+   <input type="range" id="threshold" min="100" max="1500" step="50" value="500">
+   <div class="limits"><span>0.1 s</span><span>1.5 s</span></div>
+   <div class="lab-actions"><button class="pill primary" id="play">Play sample</button><button class="under" id="reset">Reset</button></div>
+   <p class="lab-note" id="sample-note">An independent illustration of pause timing. All audio is generated here in your browser.</p>
+  </div></template>
+<dialog id="rush" aria-labelledby="rush-title">
+ <div class="cabinet">
+  <div class="rush-heading">
+   <h2 id="rush-title"><svg class="icon" aria-hidden="true"><use href="#listen"/></svg>Signal Rush</h2>
+   <button id="sound" class="round" type="button" aria-label="Sound" aria-pressed="false" title="Sound">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="silent" d="m16 10 5 5m-5 0 5-5"/><path class="audible" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+   </button>
+   <button id="hold" class="round" type="button" aria-label="Pause game" title="Pause" hidden><svg class="icon" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14M16 5v14"/></svg></button>
+   <button id="exit" class="round" type="button" aria-label="Close game"><svg class="icon"><use href="#add"/></svg></button>
+  </div>
+  <div class="stats">
+   <div>Score<b id="points">0</b></div>
+   <div>Waves<b id="waves">0 / 10</b></div>
+   <div>Best<b id="best">0</b></div>
+   <div>Time<b id="timer">25s</b></div>
+  </div>
+  <div class="arena">
+   <canvas id="road" width="800" height="600" role="img" aria-label="Three lanes. Collect the orange wave symbols and avoid red crosses."></canvas>
+   <div class="brief">
+    <div id="brief-text" role="status"><h3></h3><p></p></div>
+    <button type="button" class="pill solid" id="start">Start run</button>
+   </div>
+   <div id="countdown" aria-live="polite" hidden></div>
+  </div>
+  <div class="lane-buttons" role="group" aria-label="Select lane">
+   <button type="button" aria-pressed="false" data-lane="-1"><kbd>1</kbd>Left</button>
+   <button type="button" aria-pressed="true" data-lane="0"><kbd>2</kbd>Centre</button>
+   <button type="button" aria-pressed="false" data-lane="1"><kbd>3</kbd>Right</button>
+  </div>
+  <p class="how">Tap a lane or steer with the left and right keys.</p>
+ </div>
+</dialog>
+</body>
 </html>

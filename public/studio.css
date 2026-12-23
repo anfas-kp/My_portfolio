@@ -1,0 +1,114 @@
+/* The study shares the same sticky stage as the career timeline. */
+.lakeside :is(.dust,.exhibit),.linear .studio,.desk-still{display:none}
+.journey:not(.linear) .mac-opening .journey-actions{visibility:hidden;pointer-events:none}
+.journey:not(.linear) .mac-start{clip-path:inset(100%);width:1px;height:1px;position:absolute;white-space:nowrap;overflow:hidden}
+.journey:not(.linear) .mac-opening .chapters{pointer-events:none}
+.studio,.room-fade,.workroom,.workroom>img,.rain-glass,.studio:after{position:absolute;inset:0}
+.studio{background:#0a0b0e;isolation:isolate;overflow:hidden}
+.studio:after{content:"";pointer-events:none;background:linear-gradient(#06070857,transparent 21%,transparent 73%,#09090aba 90%,#07080aec)}
+.room-fade{background:linear-gradient(90deg,#080b10f5,#090c11cc 32%,#0e101492 47%,transparent 59%);opacity:var(--reading,0);pointer-events:none}
+.workroom{width:1672px;height:941px;transform-origin:0 0;will-change:transform}
+.room-photo{width:100%;height:100%;pointer-events:none}
+.lamp-halo{position:absolute;pointer-events:none;top:0;left:1248px;width:412px;height:412px;background:radial-gradient(#ffbf7061,transparent 66%);mix-blend-mode:screen;animation:lamp-glow 4s ease-in-out alternate infinite}
+@keyframes lamp-glow{from{opacity:.28}to{opacity:.72}}
+.rain-glass{pointer-events:none;clip-path:polygon(11% 0,50% 12%,50% 34%,41% 33%,41% 26%,25% 23%,25% 4%,22% 4%,22% 20%,11% 16%,11% 0,74% 9%,99% 0,99% 32%,91% 32%,91% 11%,83% 11%,81% 33%,74% 27%,74% 9%);height:100%;overflow:hidden}
+.rain-glass i{position:absolute;width:1.2px;background:linear-gradient(transparent,#aadaff);opacity:0;animation:window-rain 1.5s linear infinite}
+
+@keyframes window-rain{0%{transform:translate(3px,0);opacity:0}33%{opacity:.33}100%{transform:translate(-8px,330px);opacity:0}}
+.mac-sign{width:min(26vw,44svh);position:absolute;top:43.5%;left:26.1%;transform:translate(-50%,-50%) rotate(-5deg);color:#ffd375;filter:drop-shadow(0 3px 7px #251003b8) drop-shadow(0 0 13px #ffb34524);pointer-events:none}
+.signed .mac-sign path{stroke-dasharray:1.01;animation:pen-line .48s ease-in-out both}
+.signed .mac-sign g:first-child path:nth-child(2){animation-delay:.21s}
+.signed .mac-sign g:first-child path:nth-child(3){animation-delay:.39s}
+.signed .mac-sign g:first-child path:nth-child(4){animation-delay:.52s}
+.signed .mac-sign g:nth-child(2) path:first-child{animation-delay:.62s}
+.signed .mac-sign g:nth-child(2) path:nth-child(2){animation-delay:.87s}
+.signed .mac-sign g:nth-child(2) path:nth-child(3){animation-delay:1.04s}
+.signed .mac-sign g:nth-child(2) path:nth-child(4){animation-delay:1.16s}
+.signed .mac-sign g:nth-child(2) path:nth-child(5){animation-delay:1.30s}
+.signed .mac-sign g:last-child path{animation-delay:1.50s}
+@keyframes pen-line{from{stroke-dashoffset:1.01}to{stroke-dashoffset:0}}
+.mac-display{position:absolute;left:0;top:0;transform-origin:0 0;width:800px;height:635px;overflow:hidden;border-radius:3.5% 3% 3% 3.4%/5% 4% 4% 5%;background:#ccd3dc;color:#fff;box-shadow:0 0 28px #bdfbff66,0 0 100px #a3fbff26;isolation:isolate}
+.mac-display:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0px,transparent 3px,#182c390b 3px,#182c390b 4px),linear-gradient(125deg,#a6edef40,transparent 35%,transparent 58%,#c3f4ff18 84%);box-shadow:inset 0 0 45px 3px #00191e8c,inset 0 0 8px #132b30;pointer-events:none;border-radius:inherit}
+.cap-shot,.cap-shot>img,.shades,.live-wall{position:absolute;inset:0;width:100%;height:100%}
+.cap-shot{background:#d9dde3}
+.cap-shot>img,.shades{top:8px;left:-2.4%;width:104.8%;height:629px;pointer-events:none}
+.cap-shot>img{filter:brightness(.93) saturate(.95)}
+.shades{filter:drop-shadow(0 6px 5px #28151180);transition:opacity .3s,transform .52s var(--ease)}
+.cap-shot[aria-pressed=false] .shades{opacity:0;transform:translateY(-55px) rotate(-9deg)}
+.cap-shot:focus-visible{outline-offset:-10px;outline-width:8px}
+.shade-tip,.mac-dock>:after{position:absolute;bottom:19.5%;left:50%;transform:translateX(-50%);padding:8px 18px;border-radius:16px;white-space:nowrap;font:400 23px/1.3 Inter,sans-serif;background:#07141cf0;color:white;opacity:0;transition:opacity .21s;pointer-events:none}
+.live-wall{display:flex;justify-content:center;align-items:flex-start;background:radial-gradient(ellipse at 53% 47%,#194264,#081628 63%,#050c19)}
+.live-wall canvas{width:600px;height:600px;pointer-events:none}
+.live-wall:not([hidden]){animation:change-wall .36s var(--ease) both}
+@keyframes change-wall{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+.menubar{pointer-events:none;position:absolute;top:0;left:0;right:0;display:flex;align-items:center;color:white;background:#182932ca;padding:5px 26px;gap:21px;height:40px;font:400 21px Inter,sans-serif}
+.menubar .icon:last-of-type{margin-left:auto}
+.cv-file{position:absolute;top:62px;left:18px;display:grid;place-items:center;padding:11px 14px;gap:6px;font-size:21px;text-shadow:0 1px 5px #061222,1px 1px 4px #000a;border-radius:14px}
+.cv-file:hover,.cv-file:focus-visible{background:#2767cf75}
+.cv-file .icon{fill:#fff9e8;stroke:#db8836;width:62px;height:62px;filter:drop-shadow(0 4px 5px #0003)}
+.mac-dock{position:absolute;bottom:16px;left:50%;display:flex;transform:translateX(-50%);padding:10px;gap:6px;align-items:center;border-radius:24px;background:#162128b3;box-shadow:inset 0 0 0 2px #e6faff54,0 3px 12px #0717274a}
+.mac-dock>*{position:relative;padding:4px;border-radius:16px;outline-width:5px}
+.mac-dock>:after{content:attr(aria-label);bottom:calc(100% + 21px)}
+.mac-dock .app-icon{width:68px}
+.mac-dock .icon{width:72%;height:72%}
+.mac-profile{background:linear-gradient(#5ea7ff,#415eef)}
+.mac-sound{background:linear-gradient(150deg,#ffb66f,#f02b65)}
+.mac-tools{background:linear-gradient(140deg,#26c7b0,#128680)}
+.mac-dock>[aria-current]:before{content:"";position:absolute;bottom:-7px;left:calc(50% - 4px);background:white;width:8px;height:8px;border-radius:50%}
+@media(hover:hover){
+ .cap-shot:hover .shade-tip,.mac-dock>:hover:after{opacity:1;transition-delay:.25s}
+ .mac-dock>:hover .app-icon{transform:translateY(-12%) scale(1.16)}
+}
+.cap-shot:focus-visible .shade-tip,.mac-dock>:focus-visible:after{opacity:1}
+@media(max-width:760px) and (min-height:561px),(max-aspect-ratio:4/5) and (min-height:561px){
+ .studio{background:#080b11}
+ .mac-dock .app-icon{width:79px}
+ .mac-dock>*{padding:7px}
+ .mac-dock{bottom:10px}
+ .mac-dock>[aria-current]:before{bottom:-5px}
+ .workroom{mask-image:linear-gradient(transparent,#000 12%,#000 81%,transparent 98%)}
+ .room-fade{background:linear-gradient(transparent calc(var(--copy-top) - 36px),#080b11ed var(--copy-top),#080b11 calc(var(--copy-top) + 60px))}
+ .mac-sign{width:min(56vw,27svh);left:46%;top:23%}
+ .journey:not(.linear) .lakeside .chapters{filter:drop-shadow(0 1px 6px #0004)}
+}
+.linear .mac-start h2{color:#ffd375;margin-bottom:1rem}
+.linear .desk-still{display:block;position:relative;max-width:850px;aspect-ratio:1672/941;background:url(art/studio.webp) center/cover}
+.desk-still img{position:absolute;left:49.7%;top:34.6%;width:20%;height:28.2%;border-radius:4%;transform:skewX(-5deg)}
+
+/* The perspective transform is applied once, to the entire computer display. */
+.mac-insta{background:radial-gradient(circle at 18% 90%,#ffcf54,#e83863 45%,#7536ce 78%,#2d62ea)}
+.mac-film{background:linear-gradient(135deg,#43ccfb,#3442b4 55%,#a05be6)}
+.mac-display .career-wall,.insta-window,.cut-window{position:absolute;inset:0;overflow:hidden}
+.career-wall{background:radial-gradient(ellipse at 15% 80%,color-mix(in srgb,var(--tint) 70%,#19144d),transparent 54%),radial-gradient(ellipse at 80% 5%,color-mix(in srgb,var(--tint) 55%,#170e3d),transparent 62%),#071228}
+.role-window{position:absolute;inset:64px 59px 136px;border-radius:24px;background:#07112bd9;border:2px solid #ffffff54;box-shadow:0 12px 28px #00103059;overflow:hidden}
+.role-window:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#d6eaff48 1.6px,transparent 2px);background-size:30px 30px;mask-image:linear-gradient(0deg,transparent,#000 50%,transparent)}
+.role-chrome{display:flex;align-items:center;justify-content:space-between;background:#e7f3ff20;padding:0 20px;height:55px;position:relative;font:400 24px Inter,Arial,sans-serif}
+.role-chrome i{width:15px;height:15px;border-radius:50%;margin:0 60px 0 6px;background:#ff7366;box-shadow:26px 0 #ffcc56,52px 0 #3edc8e}
+.role-chrome span{font:20px Mono,monospace;color:#def}
+.role-name{position:absolute;left:0;right:0;text-align:center;bottom:15px;font-size:26px;color:#ebf5ff;pointer-events:none}
+.role-window .exhibit{left:50%;max-width:none;max-height:none}
+.role-window .exhibit:before{background:radial-gradient(closest-side,color-mix(in srgb,var(--tint) 40%,transparent),transparent)}
+.career-dock .app-icon{width:84px;background:linear-gradient(145deg,#67dcff,#0055de)}
+.career-dock button:nth-child(2) span{background:linear-gradient(145deg,#bc9aff,#6334e6)}
+.career-dock button:nth-child(3) span{background:linear-gradient(145deg,#7eefcc,#078481)}
+.career-dock button:nth-child(4) span{background:linear-gradient(145deg,#ffd280,#f45224)}
+.career-dock button:nth-child(5) span{background:linear-gradient(145deg,#ef83b9,#b01381)}
+.career-dock .icon{width:64%;height:64%}
+.insta-window{background:#0d1015;top:40px}
+.insta-window img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .42s var(--ease)}
+.insta-window:hover img,.insta-window:focus-visible img{transform:scale(1.09)}
+.insta-window:focus-visible,.cut-window:focus-visible{outline-offset:-10px}
+.cut-window{background:#060915;top:40px;width:100%}
+.film-still{position:absolute;inset:0 0 143px;background:url(art/maker.webp) right 40%/200.3% auto no-repeat}
+.cut-window[aria-pressed=true] .film-still{background-position:left 40%}
+.cut-caption{position:absolute;top:26px;left:24px;display:flex;align-items:center;gap:12px;font:22px Mono,monospace;background:#060a14bf;padding:7px 16px;border-radius:30px}
+.cut-caption:before{content:'';width:12px;height:12px;border-radius:50%;background:#ff645a}
+.timeline{position:absolute;bottom:0;height:143px;left:0;right:0;background:linear-gradient(0deg,#000c,transparent),repeating-linear-gradient(90deg,#6e66ff 0 75px,#090f1e 76px 81px,#24c7bc 82px 167px,#111 168px 172px)}
+.timeline:before{content:'';position:absolute;height:100%;width:4px;background:white;box-shadow:0 0 10px #fff;left:5%;animation:playhead 5.5s ease-in-out infinite}
+@keyframes playhead{0%{left:0}to{left:100%}}
+.flat-shot,.journey:not(.linear) .journey-view:not(.creative) .visit-vekto,.journey:not(.linear) .creative .paper-link:not(.visit-vekto){display:none}
+.linear .flat-shot{display:block;width:min(100%,700px);margin:18px 0}
+.journey-actions .visit-vekto{border-radius:2rem;background:#fffdf7;color:#12151c;padding:0 20px}
+.contact-links{flex-wrap:wrap;row-gap:0}
+@media(max-width:520px){.contact-links .icon{display:none}.contact-links a{font-size:13px}.contact-links{gap:0 9px;justify-content:flex-start;column-gap:4vw}}
+@media(prefers-reduced-motion:reduce){.studio *,.studio *:before{animation:none!important;transition:none!important}}
