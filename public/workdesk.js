@@ -40,6 +40,7 @@ const workdesk=(()=>{
   img.decoding='async';
   img.style.objectPosition=entry.pos||'center';
   preview.classList.toggle('fit-top',Boolean(entry.fitTop));
+  preview.classList.toggle('light-shot',Boolean(entry.lightShot));
   if(entry.url){
    const link=document.createElement('a');
    link.className='wallpaper-link';
@@ -71,11 +72,10 @@ const workdesk=(()=>{
   const links=[];
   if(entry.url)links.push('<a class="paper-link" target="_blank" rel="noopener noreferrer" href="'+entry.url+'"><svg class="icon"><use href="#world"/></svg>'+(entry.urlLabel||'Visit site')+'</a>');
   if(entry.repo)links.push('<a class="paper-link" target="_blank" rel="noopener" href="https://github.com/anfas-kp/'+entry.repo+'"><svg class="icon"><use href="#github"/></svg>View on GitHub</a>');
-  else links.push('<button class="paper-link" data-open="pause"><svg class="icon"><use href="#soundwave"/></svg>Try the speech demo</button>');
+  else links.push('<button class="paper-link secondary" data-open="pause"><svg class="icon"><use href="#soundwave"/></svg>Try the speech demo</button>');
   const cta=links.join('');
   copy.innerHTML='<div class="byline">Project 0'+i+' <span>'+entry.type+'</span></div><h2>'+entry.heading+'</h2><p>'+entry.text+'</p><div class="stack-line">'+entry.tools.join(' · ')+'</div><div class="work-links">'+cta+'</div>';
   copy.classList.toggle('long-name',i>=5);
-  style(copy,'accent',entry.colour)
  }
  function draw(){
   const tall=introPortrait.matches,compact=matchMedia('(max-aspect-ratio: 1/1) and (min-height:561px), (max-width:760px) and (min-height:561px)').matches;

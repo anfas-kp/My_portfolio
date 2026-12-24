@@ -63,13 +63,11 @@ function createStudio(stage,visit){
   label.textContent=index<3?'Experience':index===5?'Vekto Art':'Studio';
   stage.classList.toggle('creative',index>=5);
   if(index<3){
-   one('.role-chrome strong',career).textContent=roles[index].dataset.label;
-   one('.role-chrome span',career).textContent='0'+(index+1)+' / 03';
    roleBody.innerHTML=roles[index].innerHTML;
-   roleBody.classList.toggle('long-role',index===0);
    roleBody.classList.toggle('long-title',index===1);
-   style(career,'tint',['#39a6ff','#ff975e','#ec75ad'][index]);
+   style(career,'tint',['#1d4f8c','#5c3f26','#3b2f6e'][index]);
   }
+  studio.scrollTop=studio.scrollLeft=0;
   if(!manual)setFrames(index===3);
   for(const b of zones){
     if(index===+b.dataset.stop)b.setAttribute('aria-current','step');
@@ -100,8 +98,8 @@ function createStudio(stage,visit){
   let x=portraitView?min(w*.59,w*.49+52*base):.607*w;
   let y=portraitView?.550*h:.484*h;
   const expX=.485*w;
-  const expY=portraitView?.465*h:max(header+16+(h-header-96)*.45,.455*h);
-  const expFit=portraitView?min(w*.86/337,h*.52/278):min(w*(h<=560?.55:.60)/337,(h-header-96)*(h<=480?.80:.76)/278);
+  const expY=portraitView?.465*h:max(header+22+(h-header-108)*.45,.475*h);
+  const expFit=portraitView?min(w*.86/337,h*.52/278):min(w*(h<=560?.53:.57)/337,(h-header-108)*(h<=480?.76:.72)/278);
   const aboutX=stacked?.50*w:(h<=560?.798:.748)*w;
   const aboutY=stacked?(header+cut)/2:(h<=480?.414:.46)*h;
   const aboutFit=stacked?min(w*.73/337,max(1,cut-header-18)/278):min(w*(h<=560?.322:.382)/337,h*(h<=480?.455:.607)/278);
@@ -118,6 +116,7 @@ function createStudio(stage,visit){
   const left=mix(frameX,x-997*dolly,near);
   const top=portraitView?y-461*dolly:mix(frameY,y-461*dolly,near);
   room.style.transform='translate3d('+(left-6*panX)+'px,'+(top-4*panY)+'px,0) scale('+dolly+')';
+  if(studio.scrollTop||studio.scrollLeft){studio.scrollTop=studio.scrollLeft=0}
   if(stacked)style(studio,'copy-top',cut+'px');
   if(section===5)ig.style.transform='translateY('+(-phase*8)+'%)';
  }

@@ -53,10 +53,10 @@ const postcard=(()=>{
   }
   cancelAnimationFrame(flip);flip=0;
   if(p===0)return;
-  style(post,'sunrise',step(.0,.38,p));
-  style(post,'text-in',step(.2,.42,p));
-  style(post,'links-in',step(.25,.49,p));
-  style(post,'arrival',step(.1,.56,p));
+  style(post,'sunrise',step(.0,.34,p));
+  style(post,'text-in',step(.12,.30,p));
+  style(post,'links-in',step(.16,.34,p));
+  style(post,'arrival',step(.1,.54,p));
   fold((p-.48)/.48)
  }
  mail.addEventListener('click',()=>{

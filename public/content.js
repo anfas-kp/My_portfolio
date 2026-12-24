@@ -3,7 +3,7 @@ const cases={
  zlaqa:{
   title:'ZLAQA AI',heading:'ZLAQA <em>AI</em>',type:'Technical Lead · ZLAQA AI Labs',short:'ZLAQA',colour:'#66caff',deep:'#1241c6',
   text:'I lead the team building tools for people who stammer and their clinicians. Our software turns a practice recording into a timeline of pauses and repetitions they can review together.',
-  tools:['Python','Django','Gemini','PostgreSQL'],image:'/art/project-zlaqa.jpg',pos:'center top',fitTop:true,url:'https://zlaqa.com',urlLabel:'Visit zlaqa.com'
+  tools:['Python','Django','Gemini','PostgreSQL'],image:'/art/project-zlaqa.jpg',pos:'center top',fitTop:true,lightShot:true,url:'https://zlaqa.com',urlLabel:'Visit zlaqa.com'
  },
  katha:{
   title:'KathaVoice',heading:'Katha<em>Voice</em>',type:'Reel Audio · Malayalam narration',short:'KathaVoice',colour:'#ff9bd8',deep:'#8b2389',

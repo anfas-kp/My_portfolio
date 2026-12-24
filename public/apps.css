@@ -7,8 +7,8 @@
 .route a:after{content:"";position:absolute;height:2px;width:100%;background:currentColor;bottom:3px;transform:scaleX(0);transition:transform .32s var(--ease)}
 .route a:hover:after,.route a[aria-current]:after{transform:scaleX(1)}
 @media(max-width:1000px){.route{display:none}}
-#projects{height:calc(140svh + 6 * 82svh);padding:0;background:#01030b;overflow-anchor:none;--accent:#98cdff}
-.appview{position:sticky;top:0;width:100%;height:100svh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 30%,#071638,#000 73%)}
+#projects{height:calc(140svh + 6 * 82svh);padding:0;background:var(--bg);overflow-anchor:none}
+.appview{position:sticky;top:0;width:100%;height:100svh;overflow:hidden;overflow:clip;isolation:isolate;background:radial-gradient(ellipse at 50% 30%,#0c1f4a,var(--bg) 73%)}
 .late-desk{position:absolute;inset:0 auto auto 0;transform-origin:0 0;width:1672px;height:941px;will-change:transform}
 .late-desk picture,.late-desk img{display:block;width:100%;height:100%;pointer-events:none}
 .late-desk picture{mask-image:linear-gradient(90deg,transparent,black 10%,black 90%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 90%,transparent);mask-composite:intersect}
@@ -33,32 +33,36 @@
 @keyframes app-arrive{0%{opacity:0;transform:translateY(60%) scale(.65)}}
 .project-os{background:radial-gradient(ellipse at 10% 100%,var(--deep),transparent 65%),radial-gradient(ellipse at 100% 0%,var(--deep),transparent 54%),#030b22}
 .project-os:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,#02061878 0%,transparent 16%,transparent 68%,#020618b0 100%)}
-.appbar{position:relative;z-index:2;height:6.4cqw;font-size:2.62cqw;display:flex;align-items:center;padding:0 2.9cqw;gap:1.2cqw;background:#030a28b8;backdrop-filter:blur(8px);white-space:nowrap}
+.appbar{position:relative;z-index:2;height:6.4cqw;font-size:2.62cqw;display:flex;align-items:center;padding:0 2.9cqw;gap:1.2cqw;background:rgba(5,10,24,.78);backdrop-filter:blur(8px);white-space:nowrap}
 .appbar span{margin-left:2cqw;opacity:.84}
 .appbar b{font:2.4cqw Mono,monospace;margin-left:auto}
 .preview-app{position:absolute;inset:0;z-index:0;overflow:hidden;will-change:transform,opacity}
 .preview-app.fit-top{top:6.4cqw}
+.preview-app.light-shot img{filter:brightness(.88) contrast(1.03)}
+.preview-app.light-shot:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 48%,rgba(5,10,24,.58) 100%),linear-gradient(180deg,rgba(5,10,24,.22) 0%,transparent 20%,rgba(5,10,24,.34) 72%,rgba(5,10,24,.72) 100%)}
 .preview-app img,.wallpaper-link{display:block;width:100%;height:100%}
 .preview-app img{object-fit:cover;object-position:center;pointer-events:none}
 .wallpaper-link{cursor:pointer;position:relative}
-.wallpaper-link:focus-visible{outline:3px solid var(--light);outline-offset:-4px}
-.project-dock{position:absolute;z-index:2;bottom:1.15cqw;left:50%;transform:translateX(-50%);background:#07152ec7;backdrop-filter:blur(10px);border:1px solid #ffffff69;padding:.95cqw 1.6cqw 1.35cqw;border-radius:2.75cqw;gap:1.65cqw}
-.project-dock button{position:relative;width:9cqw}
-.project-dock button[aria-current]:after{content:"";position:absolute;height:.85cqw;width:.85cqw;bottom:-1.12cqw;left:46%;background:white;border-radius:50%}
+.wallpaper-link:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.project-dock{position:absolute;z-index:2;bottom:1.4cqw;left:50%;transform:translateX(-50%);background:none;border:0;padding:.2cqw .6cqw .8cqw;gap:1.35cqw}
+.project-dock button{position:relative;width:6.8cqw}
+.project-dock button[aria-current]:after{content:"";position:absolute;height:.68cqw;width:.68cqw;bottom:-.82cqw;left:50%;transform:translateX(-50%);background:var(--accent);border-radius:50%}
 .project-dock button:is(:hover,:focus-visible) .work-icon{transform:scale(1.19) translateY(-7%)}
-.work-vignette{position:absolute;inset:0;pointer-events:none;opacity:var(--zooming);background:linear-gradient(90deg,#02040c 10%,#020510eb 28%,#02051092 44%,transparent 52%),linear-gradient(transparent 76%,#02040cde 96%)}
+.work-vignette{position:absolute;inset:0;pointer-events:none;opacity:var(--zooming);background:linear-gradient(90deg,var(--bg) 10%,rgba(5,10,24,.92) 28%,rgba(5,10,24,.6) 44%,transparent 52%),linear-gradient(transparent 76%,rgba(5,10,24,.88) 96%)}
 .work-copy{position:absolute;left:6.7vw;top:47%;transform:translateY(-50%);width:41vw;max-width:710px;outline:none}
 .work-copy h2{font-size:clamp(43px,min(6.9vw,11svh),119px);line-height:.99;letter-spacing:-.045em;text-wrap:balance}
 .work-copy.long-name h2{font-size:clamp(40px,min(5.2vw,8.5svh),87px)}
 .work-copy p{font-size:clamp(16px,1.25vw,21px);line-height:1.55;color:#ebecf6;max-width:49ch;margin-top:2.75svh;text-wrap:pretty}
 .work-copy .stack-line{color:var(--accent);font-size:clamp(14px,1.08vw,18px);margin-top:1.8svh}
-.work-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:3.2svh;font-size:15px}
+.work-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin-top:3.2svh;font-size:15px}
+.work-links .paper-link.secondary{border:1px solid var(--line-strong);background:rgba(5,10,24,.62);backdrop-filter:blur(12px);border-radius:999px;padding:0 20px;text-decoration:none}
+.work-links .paper-link.secondary:hover{border-color:var(--ink);background:rgba(13,21,40,.85)}
 .project-footer{position:absolute;bottom:max(4.4svh,22px);left:6.7vw;right:6.7vw;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:14px}
 .go-project,.work-pager,.work-pager button{display:flex;align-items:center;justify-content:center;gap:11px}
 .go-project{min-height:44px;justify-self:start}
 .go-project:hover{color:var(--accent)}
-.work-pager button{border:1px solid #ffffff40;background:#0409128a;border-radius:26px;height:44px;min-width:44px}
-.work-pager button:hover{background:#ffffff24}
+.work-pager button{border:1px solid var(--line-strong);background:rgba(5,10,24,.65);backdrop-filter:blur(12px);border-radius:999px;height:44px;min-width:44px}
+.work-pager button:hover{background:rgba(255,255,255,.16)}
 .work-pager .all-projects{padding-inline:19px}
 .next-project svg{transform:rotate(180deg)}
 .project-footer .unlock{margin:0;flex-flow:row nowrap;align-items:center;justify-content:center;gap:12px}
@@ -121,8 +125,8 @@
  .work-pager .all-projects{min-width:90px;padding-inline:8px}
  .project-footer .next-area{padding-inline:13px}
  .fan-name{font-size:3.45cqw}
- .project-dock{gap:2cqw;padding:.9cqw 1.4cqw 1.25cqw}
- .project-dock button{width:10.25cqw}
+ .project-dock{gap:1.5cqw;padding:.72cqw 1.2cqw 1.05cqw}
+ .project-dock button{width:8cqw}
  .project-dock .work-icon{box-shadow:inset 0 2px 3px #fff9,0 2px 5px #0004}
 }
 @media(max-width:355px),(max-height:560px) and (max-width:695px){

@@ -1,9 +1,9 @@
 /* The final camera move takes the visitor above the lake, into the dawn. */
 #contact{position:absolute;height:100svh;bottom:0;width:1px;pointer-events:none}
 .post{
- --accent:#ffdaaf;--sunrise:0;--flap:0;--pull:0;--text-in:0;--arrival:0;--links-in:0;
+ --sunrise:0;--flap:0;--pull:0;--text-in:0;--arrival:0;--links-in:0;
  position:absolute;inset:0;isolation:isolate;overflow:hidden;z-index:3;
- color:#fffdf8;opacity:var(--sunrise);visibility:hidden
+ color:var(--ink);opacity:var(--sunrise);visibility:hidden
 }
 .post.in-frame{visibility:visible}
 .dawn{position:absolute;inset:0;z-index:-2;background:url(art/dawn.webp) center 56%/cover;transform:scale(calc(1.17 - .17 * var(--arrival)));transform-origin:65% 80%}
@@ -15,9 +15,9 @@
 .email-row{position:relative;gap:11px;--size:clamp(52px,6.6svh,65px)}
 .email,.copy-mail,.post-nav a{display:inline-flex;align-items:center;justify-content:center;gap:11px}
 .email,.copy-mail{border-radius:999px;height:var(--size)}
-.email{background:#fffdf8;color:#121523;padding:0 clamp(18px,2vw,32px);font-size:clamp(17px,1.46vw,21px);letter-spacing:-.034em;box-shadow:inset 0 0 0 1px #fff9,0 4px 20px #0906331c}
-.copy-mail{width:var(--size);border:1px solid #fff8;background:#ffffff12;backdrop-filter:blur(12px)}
-.copy-mail:hover,.copy-mail.copied{background:#fffcf3;color:#111530}
+.email{background:var(--ink);color:var(--bg);padding:0 clamp(18px,2vw,32px);font-size:clamp(17px,1.46vw,21px);letter-spacing:-.034em;box-shadow:inset 0 0 0 1px #fff9,0 4px 20px #0906331c}
+.copy-mail{width:var(--size);border:1px solid var(--line-strong);background:rgba(5,10,24,.45);backdrop-filter:blur(12px)}
+.copy-mail:hover,.copy-mail.copied{background:var(--ink);color:var(--bg)}
 .copy-mail .done,.copy-mail.copied svg:first-child{display:none}
 .copy-mail.copied .done{display:block}
 .announce{position:absolute;top:calc(100% + 6px);left:3px;font-size:14px;color:#ffedcc}
@@ -26,7 +26,7 @@
 .contact-links a:hover,.email:hover,.post-nav a:hover{transform:translateY(-3px)}
 .post-nav{position:absolute;bottom:max(4.4svh,22px);display:flex;align-items:center;justify-content:space-between;left:var(--pad);right:var(--pad)}
 .post-nav a{font-size:14px}
-.post-nav a:last-child{background:#080e2552;backdrop-filter:blur(14px);border:1px solid #fff7;border-radius:30px;padding:0 20px}
+.post-nav a:last-child{background:rgba(5,10,24,.55);backdrop-filter:blur(14px);border:1px solid var(--line-strong);border-radius:999px;padding:0 20px}
 .airspace{
  position:absolute;left:74%;top:48%;width:min(35vw,56svh,625px);aspect-ratio:1;
  perspective:1300px;transform:translate(-50%,-50%);user-select:none;
@@ -47,9 +47,10 @@
 .lining:before{content:"";display:block;width:100%;height:100%;background:linear-gradient(#c6aa8a,#f3dfbd 35%,#ffffef);opacity:var(--flap)}
 .postcard{z-index:2;width:90%;top:4.5%;left:5%;aspect-ratio:1.57;background:#fffcf1;padding:3%;border-radius:2%;box-shadow:0 3px 5px #412c1f66,0 8px 25px #2a183540;
  transform:translateY(calc(-72% * var(--pull))) rotateZ(calc(9deg * var(--pull)));transform-origin:55% 98%}
-.picture{display:block;background:url(art/hill.webp) center/cover;width:100%;height:100%;position:relative;box-shadow:inset 0 0 0 1px #10111815}
-.tiny-face{position:absolute;display:block;color:#241b25;width:7%;top:41.5%;left:49.7%;transform:translate(-50%,-50%)}
-.tiny-face svg{width:100%;height:auto;aspect-ratio:32/26}
+.picture{display:block;overflow:hidden;width:100%;height:100%;position:relative;box-shadow:inset 0 0 0 1px #10111815;background:#0e729d}
+.hill-frame{position:absolute;left:50%;top:50%;height:100%;aspect-ratio:1672/941;transform:translate(-50%,-50%)}
+.hill-frame>img{display:block;width:100%;height:100%;object-fit:cover}
+.hill-frame>.crt-photo{position:absolute;left:39.55%;top:28.1%;width:20.35%;height:26.95%;border-radius:12%/10%;object-fit:cover;object-position:center 18%;filter:brightness(.95) saturate(.95);box-shadow:inset 0 0 8px #00191e66}
 .front{z-index:3;inset:0;border-radius:3%/5%;overflow:hidden;clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%)}
 .front span{position:absolute;inset:0}
 .fold-west{clip-path:polygon(0 0,54% 62%,0 100%);background:linear-gradient(32deg,#ccc0aa,#fff5df 23%,#fffdf3 48%)}
