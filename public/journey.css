@@ -1,10 +1,10 @@
 /* One uninterrupted camera path from the mountain pass to the studio. */
 .journey{
  --accent:#ffd394;--walk:82svh;--pad:max(6.7vw,calc((100vw - 1380px)/2));
- position:relative;height:calc(261svh + 8 * var(--walk));isolation:isolate;
+ position:relative;height:calc(261svh + 5 * var(--walk));isolation:isolate;
  background:#081529;overflow-anchor:none;color:#fffdf8
 }
-#about{position:absolute;top:calc(18svh + 5 * var(--walk));height:1px;width:1px;pointer-events:none}
+#about{position:absolute;top:calc(18svh + 3 * var(--walk));height:1px;width:1px;pointer-events:none}
 .journey-view{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
 .journey-view.lakeside{--accent:#ffd480}
 .skies,.panorama,.dust,.journey-view:after{position:absolute;inset:0;pointer-events:none}
@@ -67,10 +67,10 @@ body.on-trail header.dark{background:linear-gradient(#03091469,transparent)}
 .next-area{justify-self:end;display:grid;place-items:center;min-height:44px;
  border:1px solid #ffffff6b;border-radius:2rem;padding:0 21px;background:#0716232e;backdrop-filter:blur(12px)}
 .stops{justify-content:space-between;isolation:isolate;position:relative}
-.stops:before,.stops:after{position:absolute;content:"";height:1px;top:12px;left:var(--first,10%);right:var(--last,10%);background:#fff6;z-index:-1}
+.stops:before,.stops:after{position:absolute;content:"";height:1px;top:12px;left:var(--first,16.667%);right:var(--last,16.667%);background:#fff6;z-index:-1}
 .stops:after{transform-origin:left;transform:scaleX(var(--fill,0));background:var(--accent)}
 .stops button{
- width:20%;position:relative;display:grid;place-items:center;min-height:52px;gap:6px;
+ width:33.333%;position:relative;display:grid;place-items:center;min-height:52px;gap:6px;
  font-size:14px;color:#dddde3;white-space:nowrap;grid-template-rows:24px 22px
 }
 .stops button:before{content:"";border:1px solid #d4d4d9;width:7px;height:7px;text-align:center;border-radius:50%;background:#2f3641;transition:transform .27s,background-color .3s,box-shadow .3s}
@@ -78,8 +78,8 @@ body.on-trail header.dark{background:linear-gradient(#03091469,transparent)}
 .stops button:hover,.stops button[aria-current]{color:#fff}
 .stops button:hover:before{transform:scale(1.5)}
 .stops button[aria-current]:before{box-shadow:0 0 0 5px #ffffff26,0 0 16px var(--accent);transform:scale(1.25);background:var(--accent);border-color:#fff8}
-.stops:last-of-type{justify-self:center;width:87%;--first:12.5%;--last:12.5%}
-.stops:last-of-type button{width:25%}
+.stops:last-of-type{justify-self:center;width:87%;--first:16.667%;--last:16.667%}
+.stops:last-of-type button{width:33.333%}
 @keyframes depart{to{opacity:0;transform:scale(1.28);filter:blur(8px)}}
 @keyframes arrive{from{opacity:0;transform:scale(.84)}to{opacity:1;transform:none}}
 ::view-transition-old(root){animation:depart .45s ease-in both}

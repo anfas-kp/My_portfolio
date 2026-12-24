@@ -4,13 +4,9 @@
 function createStudio(stage,visit){
  const studio=one('.studio',stage),room=one('.workroom',stage);
  const mac=one('.mac-display',room),portrait=one('.cap-shot',room);
- const career=one('.career-wall',mac),ig=one('.insta-window',mac),film=one('.cut-window',mac);
+ const career=one('.career-wall',mac),ig=one('.insta-window',mac);
+ const roleBody=one('.role-body',career),chapters=one('.chapters',stage);
  const roles=all('.chapters article',stage),label=one('.menubar span',mac);
- film.onclick=()=>{
-  const poster=film.getAttribute('aria-pressed')!=='true';
-  film.setAttribute('aria-pressed',poster);
-  one('.cut-caption',film).textContent=poster?'Poster design':'Video edit'
- };
  const sign=one('.mac-sign',studio),windowPane=one('.rain-glass',room);
  const timepiece=one('time',room),zones=all('[data-stop]',mac);
  const clock=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true});
@@ -53,25 +49,28 @@ function createStudio(stage,visit){
  stage.addEventListener('pointerleave',()=>{mouseX=mouseY=0});
  function change(index){
   if(section===index)return;
-  if(index===5||section<5)manual=false;
+  if(index===3||section<3)manual=false;
   section=index;
-  stage.classList.toggle('mac-opening',index===5);
-  studio.classList.toggle('signed',index===5);
-  career.hidden=index>=5;
-  portrait.hidden=index<5||index>6;
+  stage.classList.toggle('in-experience',index<3);
+  stage.classList.toggle('mac-opening',index===3);
+  studio.classList.toggle('signed',index===3);
+  career.hidden=index>=3;
+  chapters.setAttribute('aria-hidden',String(index<3));
+  portrait.hidden=index<3||index>4;
   one('.cv-file',mac).hidden=portrait.hidden;
-  one('.mac-display>.mac-dock').hidden=index<5||index===7;
-  ig.hidden=index!==7;
-  film.hidden=index!==8;
-  label.textContent=index<5?'Experience':index===7?'Vekto Art':index===8?'Edit studio':'Studio';
-  stage.classList.toggle('creative',index>=7);
-  if(index<5){
+  one('.mac-display>.mac-dock').hidden=index<3||index===5;
+  ig.hidden=index!==5;
+  label.textContent=index<3?'Experience':index===5?'Vekto Art':'Studio';
+  stage.classList.toggle('creative',index>=5);
+  if(index<3){
    one('.role-chrome strong',career).textContent=roles[index].dataset.label;
-   one('.role-chrome span',career).textContent='0'+(index+1)+' / 05';
-   one('.role-name',career).textContent=one('h3',roles[index]).textContent;
-   style(career,'tint',['#39a6ff','#8d89ff','#6fe3c1','#ff975e','#ec75ad'][index]);
+   one('.role-chrome span',career).textContent='0'+(index+1)+' / 03';
+   roleBody.innerHTML=roles[index].innerHTML;
+   roleBody.classList.toggle('long-role',index===0);
+   roleBody.classList.toggle('long-title',index===1);
+   style(career,'tint',['#39a6ff','#ff975e','#ec75ad'][index]);
   }
-  if(!manual)setFrames(index===5);
+  if(!manual)setFrames(index===3);
   for(const b of zones){
     if(index===+b.dataset.stop)b.setAttribute('aria-current','step');
     else b.removeAttribute('aria-current')
@@ -79,29 +78,39 @@ function createStudio(stage,visit){
  }
  function draw(p,w,h,t,phase,stacked,cut,header){
   studio.hidden=false;
-  const near=1-step(4,5,p)+step(5,6,p);
-  const gallery=step(6.01,7,p),edits=step(7.01,8,p);
+  const expZoom=1-step(2,3,p);
+  const aboutZoom=step(3,4,p);
+  const near=expZoom+aboutZoom;
+  const gallery=step(4.01,5,p);
   const minute=Math.floor(Date.now()/60000);
   if(minute!==lastMinute){timepiece.textContent=clock.format(Date.now());lastMinute=minute}
   const mix=(a,b,u)=>a+(b-a)*u;
-  style(studio,'reading',1-step(4.45,4.93,p)+step(5.07,5.55,p));
-  sign.style.opacity=step(4.57,4.97,p)-step(5.03,5.42,p);
+  style(studio,'reading',aboutZoom);
+  style(studio,'exp',expZoom);
+  sign.style.opacity=step(2.57,2.97,p)-step(3.03,3.42,p);
   sign.style.translate=(-near*16)+'% 0';
   const still=reduced.matches;
   panX=still?0:mix(panX,mouseX,.11);
   panY=still?0:mix(panY,mouseY,.11);
-  // Establish the whole desk, then travel in toward the monitor. Portrait
-  // screens leave the lower portion clear for the current chapter's copy.
+  // Establish the whole desk, then travel in toward the monitor. Experience
+  // centers the monitor so each role reads inside the screen; About me keeps
+  // the side-by-side layout on desktop and stacked layout on portrait screens.
   const portraitView=stacked;
   const base=portraitView?min(max(h/905,w/1650),w/550):max(w/1650,h/926);
   let x=portraitView?min(w*.59,w*.49+52*base):.607*w;
   let y=portraitView?.550*h:.484*h;
-  const closeX=stacked?.50*w:(h<=560?.798:.748)*w;
-  const closeY=stacked?(header+cut)/2:(h<=480?.414:.46)*h;
-  const fit=stacked?min(w*.73/337,max(1,cut-header-18)/278):min(w*(h<=560?.322:.382)/337,h*(h<=480?.455:.607)/278);
-  const detail=stacked?fit*(1-.024*gallery+.012*edits):fit*(1+.09*gallery-.045*edits);
+  const expX=.485*w;
+  const expY=portraitView?.465*h:max(header+16+(h-header-96)*.45,.455*h);
+  const expFit=portraitView?min(w*.86/337,h*.52/278):min(w*(h<=560?.55:.60)/337,(h-header-96)*(h<=480?.80:.76)/278);
+  const aboutX=stacked?.50*w:(h<=560?.798:.748)*w;
+  const aboutY=stacked?(header+cut)/2:(h<=480?.414:.46)*h;
+  const aboutFit=stacked?min(w*.73/337,max(1,cut-header-18)/278):min(w*(h<=560?.322:.382)/337,h*(h<=480?.455:.607)/278);
+  const aboutDetail=stacked?aboutFit*(1-.024*gallery):aboutFit*(1+.09*gallery);
+  const closeX=mix(aboutX,expX,expZoom);
+  const closeY=mix(aboutY,expY,expZoom);
+  const detail=mix(aboutDetail,expFit,expZoom);
   const dolly=mix(base,detail,near);
-  x=mix(x,closeX+w*.008*(edits-gallery),near);
+  x=mix(x,closeX-w*.008*gallery*(1-expZoom),near);
   y=mix(y,closeY,near);
   const wide=1672*dolly,tall=941*dolly;
   const frameX=min(0,max(w-wide,x-997*dolly));
@@ -110,7 +119,7 @@ function createStudio(stage,visit){
   const top=portraitView?y-461*dolly:mix(frameY,y-461*dolly,near);
   room.style.transform='translate3d('+(left-6*panX)+'px,'+(top-4*panY)+'px,0) scale('+dolly+')';
   if(stacked)style(studio,'copy-top',cut+'px');
-  if(section===7)ig.style.transform='translateY('+(-phase*8)+'%)';
+  if(section===5)ig.style.transform='translateY('+(-phase*8)+'%)';
  }
  return {change,draw}
 }

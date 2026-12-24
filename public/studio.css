@@ -2,7 +2,8 @@
 .lakeside :is(.dust,.exhibit),.linear .studio,.desk-still{display:none}
 .journey:not(.linear) .mac-opening .journey-actions{visibility:hidden;pointer-events:none}
 .journey:not(.linear) .mac-start{clip-path:inset(100%);width:1px;height:1px;position:absolute;white-space:nowrap;overflow:hidden}
-.journey:not(.linear) .mac-opening .chapters{pointer-events:none}
+.journey:not(.linear) .mac-opening .chapters,.journey:not(.linear) .in-experience .chapters{opacity:0;visibility:hidden;pointer-events:none}
+.journey:not(.linear) .in-experience .journey-actions{visibility:hidden;pointer-events:none}
 .studio,.room-fade,.workroom,.workroom>img,.rain-glass,.studio:after{position:absolute;inset:0}
 .studio{background:#0a0b0e;isolation:isolate;overflow:hidden}
 .studio:after{content:"";pointer-events:none;background:linear-gradient(#06070857,transparent 21%,transparent 73%,#09090aba 90%,#07080aec)}
@@ -77,35 +78,34 @@
 
 /* The perspective transform is applied once, to the entire computer display. */
 .mac-insta{background:radial-gradient(circle at 18% 90%,#ffcf54,#e83863 45%,#7536ce 78%,#2d62ea)}
-.mac-film{background:linear-gradient(135deg,#43ccfb,#3442b4 55%,#a05be6)}
-.mac-display .career-wall,.insta-window,.cut-window{position:absolute;inset:0;overflow:hidden}
+.mac-display .career-wall,.insta-window{position:absolute;inset:0;overflow:hidden}
 .career-wall{background:radial-gradient(ellipse at 15% 80%,color-mix(in srgb,var(--tint) 70%,#19144d),transparent 54%),radial-gradient(ellipse at 80% 5%,color-mix(in srgb,var(--tint) 55%,#170e3d),transparent 62%),#071228}
-.role-window{position:absolute;inset:64px 59px 136px;border-radius:24px;background:#07112bd9;border:2px solid #ffffff54;box-shadow:0 12px 28px #00103059;overflow:hidden}
-.role-window:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#d6eaff48 1.6px,transparent 2px);background-size:30px 30px;mask-image:linear-gradient(0deg,transparent,#000 50%,transparent)}
-.role-chrome{display:flex;align-items:center;justify-content:space-between;background:#e7f3ff20;padding:0 20px;height:55px;position:relative;font:400 24px Inter,Arial,sans-serif}
-.role-chrome i{width:15px;height:15px;border-radius:50%;margin:0 60px 0 6px;background:#ff7366;box-shadow:26px 0 #ffcc56,52px 0 #3edc8e}
-.role-chrome span{font:20px Mono,monospace;color:#def}
-.role-name{position:absolute;left:0;right:0;text-align:center;bottom:15px;font-size:26px;color:#ebf5ff;pointer-events:none}
-.role-window .exhibit{left:50%;max-width:none;max-height:none}
-.role-window .exhibit:before{background:radial-gradient(closest-side,color-mix(in srgb,var(--tint) 40%,transparent),transparent)}
-.career-dock .app-icon{width:84px;background:linear-gradient(145deg,#67dcff,#0055de)}
-.career-dock button:nth-child(2) span{background:linear-gradient(145deg,#bc9aff,#6334e6)}
-.career-dock button:nth-child(3) span{background:linear-gradient(145deg,#7eefcc,#078481)}
-.career-dock button:nth-child(4) span{background:linear-gradient(145deg,#ffd280,#f45224)}
-.career-dock button:nth-child(5) span{background:linear-gradient(145deg,#ef83b9,#b01381)}
+.role-window{position:absolute;inset:52px 32px 118px;border-radius:22px;background:#07112be8;border:2px solid #ffffff54;box-shadow:0 12px 28px #00103059;overflow:hidden;display:flex;flex-direction:column}
+.role-window:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#d6eaff30 1.4px,transparent 1.8px);background-size:28px 28px;mask-image:linear-gradient(0deg,transparent,#000 50%,transparent);pointer-events:none}
+.role-chrome{display:flex;align-items:center;justify-content:space-between;background:#e7f3ff20;padding:0 20px;height:46px;flex:none;position:relative;font:400 21px Inter,Arial,sans-serif}
+.role-chrome i{width:14px;height:14px;border-radius:50%;margin:0 56px 0 6px;background:#ff7366;box-shadow:24px 0 #ffcc56,48px 0 #3edc8e}
+.role-chrome span{font:19px Mono,monospace;color:#def}
+.role-body{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 34px 20px;text-align:left;color:#f1f3fa;overflow:hidden}
+.role-body .byline{gap:14px;font-size:19px;letter-spacing:-.015em;color:var(--tint);margin-bottom:10px}
+.role-body .byline span{gap:14px;color:#edf2ff}
+.role-body .byline span:before{width:28px;background:#ffffff66}
+.role-body h2{font-size:58px;line-height:1.02;letter-spacing:-.04em;color:#fff;margin:0}
+.role-body.long-role h2{font-size:52px}
+.role-body.long-title h2{font-size:46px}
+.role-body h2 em{font-weight:400;color:var(--tint)}
+.role-body h3{font-size:26px;font-weight:400;letter-spacing:-.025em;color:#dfe8ff;margin-top:7px;line-height:1.2}
+.role-body p{font-size:23px;line-height:1.48;color:#eef1f8;margin-top:15px;max-width:none;text-wrap:pretty}
+.role-body.long-role p{font-size:19.5px;line-height:1.39;margin-top:12px}
+.role-body .stack-line{font:16px/1.35 Mono,monospace;color:var(--tint);margin-top:14px}
+.role-body.long-role .stack-line{font-size:14.5px;margin-top:13px;white-space:nowrap}
+.career-dock .app-icon{width:68px;background:linear-gradient(145deg,#67dcff,#0055de)}
+.career-dock button:nth-child(2) span{background:linear-gradient(145deg,#ffd280,#f45224)}
+.career-dock button:nth-child(3) span{background:linear-gradient(145deg,#ef83b9,#b01381)}
 .career-dock .icon{width:64%;height:64%}
 .insta-window{background:#0d1015;top:40px}
 .insta-window img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .42s var(--ease)}
 .insta-window:hover img,.insta-window:focus-visible img{transform:scale(1.09)}
-.insta-window:focus-visible,.cut-window:focus-visible{outline-offset:-10px}
-.cut-window{background:#060915;top:40px;width:100%}
-.film-still{position:absolute;inset:0 0 143px;background:url(art/maker.webp) right 40%/200.3% auto no-repeat}
-.cut-window[aria-pressed=true] .film-still{background-position:left 40%}
-.cut-caption{position:absolute;top:26px;left:24px;display:flex;align-items:center;gap:12px;font:22px Mono,monospace;background:#060a14bf;padding:7px 16px;border-radius:30px}
-.cut-caption:before{content:'';width:12px;height:12px;border-radius:50%;background:#ff645a}
-.timeline{position:absolute;bottom:0;height:143px;left:0;right:0;background:linear-gradient(0deg,#000c,transparent),repeating-linear-gradient(90deg,#6e66ff 0 75px,#090f1e 76px 81px,#24c7bc 82px 167px,#111 168px 172px)}
-.timeline:before{content:'';position:absolute;height:100%;width:4px;background:white;box-shadow:0 0 10px #fff;left:5%;animation:playhead 5.5s ease-in-out infinite}
-@keyframes playhead{0%{left:0}to{left:100%}}
+.insta-window:focus-visible{outline-offset:-10px}
 .flat-shot,.journey:not(.linear) .journey-view:not(.creative) .visit-vekto,.journey:not(.linear) .creative .paper-link:not(.visit-vekto){display:none}
 .linear .flat-shot{display:block;width:min(100%,700px);margin:18px 0}
 .journey-actions .visit-vekto{border-radius:2rem;background:#fffdf7;color:#12151c;padding:0 20px}

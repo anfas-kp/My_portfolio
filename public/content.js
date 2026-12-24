@@ -3,32 +3,32 @@ const cases={
  zlaqa:{
   title:'ZLAQA AI',heading:'ZLAQA <em>AI</em>',type:'Technical Lead · ZLAQA AI Labs',short:'ZLAQA',colour:'#66caff',deep:'#1241c6',
   text:'I lead the team building tools for people who stammer and their clinicians. Our software turns a practice recording into a timeline of pauses and repetitions they can review together.',
-  tools:['Python','Django','Gemini','PostgreSQL']
+  tools:['Python','Django','Gemini','PostgreSQL'],image:'/art/project-zlaqa.jpg',pos:'center top',fitTop:true,url:'https://zlaqa.com',urlLabel:'Visit zlaqa.com'
  },
  katha:{
   title:'KathaVoice',heading:'Katha<em>Voice</em>',type:'Reel Audio · Malayalam narration',short:'KathaVoice',colour:'#ff9bd8',deep:'#8b2389',
   text:'I built a voice studio for Malayalam reels. A creator can write acting directions in brackets, listen to one continuous take in the same voice and export it as a WAV file.',
-  tools:['Gemini TTS','Node.js','Express'],repo:'Reel-Audio'
+  tools:['Gemini TTS','Node.js','Express'],repo:'Reel-Audio',image:'/art/project-katha.jpg'
  },
  arena:{
   title:'eFootball Arena',heading:'eFootball <em>Arena</em>',type:'Tournament management',short:'Arena',colour:'#c7fa59',deep:'#19814c',
   text:'I built a tournament manager for eFootball and EA FC. Captains register their squads and submit screenshots of results. Organisers can check each score before it changes the league table.',
-  tools:['Django','Python','HTML','CSS'],repo:'efootball-arena'
+  tools:['Django','Python','HTML','CSS'],repo:'efootball-arena',image:'/art/project-arena.jpg'
  },
  travel:{
   title:'TravelDeck',heading:'Travel<em>Deck</em>',type:'Travel platform · India',short:'TravelDeck',colour:'#ffbe68',deep:'#d94521',
   text:'TravelDeck brings a visitor’s trip to India into one place. I built dashboards where travellers can choose routes, find guides, message them and keep a photo journal. A QR pass supports identity checks.',
-  tools:['Django','Python','QR codes'],repo:'TravelDeck'
+  tools:['Django','Python','QR codes'],repo:'TravelDeck',image:'/art/project-travel.jpg'
  },
  audio:{
   title:'Human Scream Detection',heading:'Human Scream <em>Detection</em>',type:'Audio classification',short:'Scream detection',colour:'#57efdd',deep:'#07697d',
   text:'I trained a neural network to distinguish screams from other sounds. A Flask app takes uploaded clips, and a separate script follows live microphone input. Waveform plots let me inspect what the model heard.',
-  tools:['TensorFlow','Librosa','Flask','Python'],repo:'Human-Scream-Detection'
+  tools:['TensorFlow','Librosa','Flask','Python'],repo:'Human-Scream-Detection',image:'/art/project-audio.jpg'
  },
  face:{
   title:'Facial Recognition Fine-Tuning',heading:'Facial Recognition <em>Fine-Tuning</em>',type:'Computer vision',short:'FaceNet',colour:'#c1adff',deep:'#5637ce',
   text:'I built a pipeline to fine-tune FaceNet on low-quality images. It removes broken files, separates training and evaluation photos, then compares the original and fine-tuned models on the same test set.',
-  tools:['PyTorch','FaceNet','Python'],repo:'Facial-Recognition-Fine-Tuning-Pipeline'
+  tools:['PyTorch','FaceNet','Python'],repo:'Facial-Recognition-Fine-Tuning-Pipeline',image:'/art/project-face.jpg'
  }
 };
 // A six-second voiced signal, synthesised at 24 kHz. Harmonic envelopes approximate vowels.

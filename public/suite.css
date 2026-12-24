@@ -98,6 +98,7 @@ header.paper #menu-trigger{border-color:#20202044;background:#0001}
 .welcome{text-align:center;width:min(700px,90%);transform:translateY(calc((1 - var(--desktop))*6svh));opacity:var(--desktop)}
 .welcome h2{font-size:clamp(4.2rem,7.5vw,7.8rem);text-shadow:0 2px 22px #1f4e6822}
 .welcome>p{font-size:clamp(16px,1.5vw,22px);margin-top:12px;text-shadow:0 1px 6px #152e354d}
+.welcome>.spec-line{font-size:clamp(13px,1.08vw,16px);line-height:1.45;max-width:60ch;margin:8px auto 0;color:#eef6ffeb;text-wrap:balance}
 .ask{border:1px solid #fffa;box-shadow:0 15px 45px #072b411c,inset 0 0 2px #fff5;background:linear-gradient(132deg,#1f394d63,#14314b4d);backdrop-filter:blur(24px) saturate(1.1);border-radius:29px;text-align:left;padding:22px 17px 14px 24px;margin:clamp(1.4rem,4.5svh,3rem) auto 16px;transition:background-color .3s}
 .ask:focus-within{background-color:#101e2a44;border-color:white;box-shadow:0 0 0 3px #fff2}
 .ask input{width:100%;font-size:clamp(16px,1.54vw,20px);outline:none;color:#fff;caret-color:white}

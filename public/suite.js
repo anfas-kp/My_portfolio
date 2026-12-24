@@ -89,7 +89,7 @@ function moveTo(dest,duration,evenPace=false){
 }
 function navigate(id){
   if(popup.open)popup.close();
-  if(id==='#vekto'||id==='#edits'){journey.navigate(id);return}
+  if(id==='#vekto'){journey.navigate(id);return}
   if(id==='#about'||id==='#experience'||id==='#contact'||
      (document.body.classList.contains('on-trail')&&['#desktop','#projects','#home'].includes(id))){
     journey.navigate(id);return
@@ -194,15 +194,15 @@ const topics=[
   [/travel|touris|journa/i,'I built TravelDeck to connect visitors to India with guides, local experiences and a digital travel pass.',['travel']],
   [/face|facial|fine.?tun|pytorch|vision/i,'My FaceNet project cleans datasets and compares the model before and after fine-tuning.',['face']],
   [/demo|try|silence|pause|sample/i,'Try changing the minimum gap between sounds. The speech demo marks each pause on a six-second waveform and updates the count as you move the slider.',['pause','zlaqa']],
-  [/zlaqa|speech|stammer|fluency|voice|language model|generative|gemini|audio|sound/i,'At ZLAQA AI Labs I lead the development of speech analysis tools for people who stammer. We turn recordings into visual feedback and reports. I also work on real-time voice agents and evaluate Gemini for reporting.',['zlaqa','pause','audio']],
+  [/zlaqa|speech|stammer|fluency|voice|language model|generative|gemini|audio|sound/i,'At ZLAQA AI Labs I architected and built ZLAQA AI end-to-end — a multilingual assistive speech intelligence platform supporting people who stammer across English, Malayalam, Hindi, Tamil, and Arabic, with real-time voice agents, AI workflows, and privacy-first controls.',['zlaqa','pause','audio']],
   [/résumé|resume|\bcv\b|download/i,'My résumé covers my engineering roles, AI projects, education and technical skills.',['resume','experience']],
   [/contact|email|hire|reach|mail|connect|freelance|available|availability|collaborat|linkedin|phone|opportunit|salary/i,'You can reach me at anfasanu178@gmail.com or connect with me on LinkedIn. For a project enquiry, please include what you’re building and your timeline.',['contact','resume']],
-  [/experience|job|compan|worked|career|role|intern|professional|employment|where.*work|lead|manh|work history/i,'I’m Technical Lead at ZLAQA AI Labs. I guide architecture, code reviews and releases alongside my work on speech systems. My background includes data science at Manha Facility Management and Django development at Cyberia Softwares.',['experience','zlaqa','resume']],
+  [/experience|job|compan|worked|career|role|intern|professional|employment|where.*work|lead|manh|work history/i,'I’m Technical Lead at ZLAQA AI Labs — a Full-Stack & AI Engineer building end-to-end speech AI across 5 languages, real-time voice agents, and scalable Django architectures. My background includes data science at Manha Facility Management and Django development at Cyberia Softwares.',['experience','zlaqa','resume']],
   [/stack|skill|tech|tool|python|django|flask|react|framework|backend|frontend|full.stack|database|code|programming/i,'I use Python for speech analysis and machine learning. For web products I work with Django, Flask, PostgreSQL, Redis and Celery, and build interfaces with React and Next.js.',['about','zlaqa','audio']],
   [/school|degree|university|college|study|studied|physics|education|mca/i,'I studied physics at the University of Calicut, earned a diploma in AI and am pursuing an MCA at Yenepoya University. Sound brought physics and software together for me.',['about','resume']],
   [/arcade|echo|game|play|unlock/i,'Signal Rush is a 25-second game. Steer Echo through three lanes, collect 10 signals and dodge the red crosses to unlock the Arctic finish.',['arcade']],
   [/project|case stud|portfolio|github|built|work|model|machine learning|predict|\bai\b|show me/i,'My six projects cover speech practice, Malayalam voice-overs, football tournaments, travel, sound classification and computer vision.',['projects',...kinds]],
-  [/who|yourself|anfas|about|where|based|location|kerala|background|hello|\bhi\b|hey/i,'I’m Anfas KP, an AI and software engineer from Kerala, India. I lead engineering at ZLAQA AI Labs, where I build speech tools for people who stammer.',['about','experience','projects']]
+  [/who|yourself|anfas|about|where|based|location|kerala|background|hello|\bhi\b|hey/i,'I’m Anfas KP, a Full-Stack & AI Engineer from Kerala, India. I specialize in end-to-end speech AI, real-time voice agents, and AI agents using Python, Django, Generative AI, and scalable system architecture — currently Technical Lead at ZLAQA AI Labs.',['about','experience','projects']]
 ];
 const responses=[];
 const titles={vekto:'Vekto Art',about:'About me',experience:'Experience',contact:'Contact',chat:'Portfolio Q&A',pause:'Speech demo',projects:'All projects',resume:'View résumé',arcade:'Play Signal Rush'};

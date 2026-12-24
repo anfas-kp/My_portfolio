@@ -16,8 +16,9 @@ const workdesk=(()=>{
  ];
  const svg=(i)=>'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+symbols[i]+'</svg>';
  let active=-1,top=0,h=0,w=0,gap=0,scrollPos=0,cur=0,goal=0,delay,raf=0,last=0,inView=false;
- let hoverX=0,hoverY=0,mouseX=0,mouseY=0,section=-1,alt=false,autoTarget=null;
+ let hoverX=0,hoverY=0,mouseX=0,mouseY=0,section=-1,autoTarget=null;
  const N=kinds.length;
+ kinds.forEach(id=>{const img=new Image();img.src=cases[id].image});
  function makeApp(i,launcher){
   const b=document.createElement('button'),app=cases[kinds[i]];
   b.type='button';b.setAttribute('aria-label',app.title);b.title=app.title;
@@ -31,33 +32,26 @@ const workdesk=(()=>{
   return b
  }
  kinds.forEach((id,i)=>{fan.append(makeApp(i,true));projectDock.append(makeApp(i,false))});
- // These hand-built miniature previews illustrate a single part of each project.
- function signal(wave,mark){
-  let bars='';
-  for(let i=0;i<104;i++){
-   const x=i/103,amp=wave?Math.exp(-Math.pow((x-.49)*4,2)):.58+.38*Math.cos(8*x);
-   const y=(!wave&&(i>24&&i<34||i>57&&i<78))?2:5+amp*(23+61*Math.abs(Math.cos(i*12.36)*Math.sin(i*8.7)));
-   bars+='<path d="M'+(i*5+3)+' '+(100-y).toFixed(1)+'v'+(2*y).toFixed(1)+'"/>'
+ function renderWallpaper(){
+  const entry=cases[kinds[active-1]];
+  const img=document.createElement('img');
+  img.src=entry.image;
+  img.alt=entry.title;
+  img.decoding='async';
+  img.style.objectPosition=entry.pos||'center';
+  preview.classList.toggle('fit-top',Boolean(entry.fitTop));
+  if(entry.url){
+   const link=document.createElement('a');
+   link.className='wallpaper-link';
+   link.href=entry.url;
+   link.target='_blank';
+   link.rel='noopener noreferrer';
+   link.setAttribute('aria-label',entry.urlLabel||('Visit '+entry.title));
+   link.append(img);
+   preview.replaceChildren(link);
+  }else{
+   preview.replaceChildren(img);
   }
-  return '<svg class="wave" viewBox="0 0 522 200" aria-hidden="true">'+(mark?'<g fill="#ffbf7455"><rect x="125" y="2" width="45" height="196" rx="4"/><rect x="290" y="2" width="100" height="196" rx="4"/></g>':'')+'<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3">'+bars+'</g></svg>'
- }
- function art(i,mode){
-  const graph='<svg class="mini-map" aria-hidden="true" viewBox="0 0 560 160">';
-  if(i===0)return signal(false,!mode);
-  if(i===1)return '<div class="narrator"><span class="cue">[ '+(mode?'excited':'softly')+' ]</span><strong lang="ml">ഒരു കഥ പറയാം</strong>'+signal(mode,false)+'</div>';
-  if(i===2)return mode?'<div class="standings"><span>1　 Coast FC <b>9 pts</b></span><span>2　 Hills FC <b>6 pts</b></span><span>3　 City FC <b>3 pts</b></span></div>':'<div class="score"><span>Coast FC</span><strong>2 – 1</strong><span>Hills FC</span></div>';
-  if(i===3)return graph+'<g fill="none" stroke="#d5efff37" stroke-width="2">'+Array.from({length:13},(_,j)=>'<path transform="translate('+j*43+',0)" d="M-86 164L-22 90L-48 50L40 -10 M26 160L-98 0"/>').join('')+'</g><path class="tripline" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="7" d="'+(mode?'M71 112Q87 20 180 65T304 104T491 33':'M71 112C160 113 139 20 245 68S412 130 491 33')+'"/><g fill="currentColor" stroke="#fff" stroke-width="4"><circle cx="71" cy="112" r="10"/><circle cx="491" cy="33" r="10"/></g><g font-family="Inter" font-size="25" fill="#fff"><text x="29" y="71">Kochi</text><text x="370" y="72">'+(mode?'Wayanad':'Munnar')+'</text></g></svg>';
-  if(i===4)return mode?graph+'<g fill="currentColor">'+Array.from({length:44},(_,j)=>{const y=3+Math.exp(-Math.pow((j-22)/5,2))*(95+59*Math.abs(Math.sin(j*7)));return '<rect x="'+(j*12+16)+'" y="'+(160-y)+'" width="9" height="'+y+'"/>'}).join('')+'</g></svg>':signal(true,false);
-  const lines=Array.from({length:9},(_,j)=>'<ellipse cx="280" cy="80" rx="'+(7+j*6)+'" ry="72"/><ellipse cx="280" cy="'+(20+j*15)+'" rx="'+(52*Math.sqrt(1-Math.pow((j-4)/5,2)))+'" ry="7"/>').join('');
-  return graph+'<g fill="none" stroke="currentColor" stroke-width="3"><path d="M193 43V7h36m102 0h36v36m0 74v36h-36m-102 0h-36v-36"/><g stroke-width="1" opacity=".6">'+lines+'</g><path d="M252 68h12m32 0h12m-28-3-7 25h12m-22 17q17 7 34 0" stroke="white" stroke-linecap="round"/></g><path class="sweep" d="M196 16H364" stroke="white" stroke-width="2"/></svg>'
- }
- function renderMini(){
-  const i=active-1,entry=cases[kinds[i]];
-  const states=[['Pause markers','Recording'],['Gentle read','Lively read'],['Match result','League table'],['Hill station','Forest route'],['Waveform','Amplitude'],['FaceNet','FaceNet']];
-  const captions=['Practice session','Voice direction','Sample tournament','Route planner','Sample audio','Fine-tuning pipeline'];
-  preview.innerHTML='<div class="mini-caption"><i></i>'+captions[i]+'</div><div class="mini-body">'+art(i,alt)+'</div>'+
-   (i===5?'<div class="process">Clean <b>→</b> Split <b>→</b> Train <b>→</b> Evaluate</div>':'<div class="segmented">'+states[i].map((name,k)=>'<button type="button" aria-pressed="'+(Boolean(k)===alt)+'">'+name+'</button>').join('')+'</div>');
-  all('button',preview).forEach((b,k)=>{b.onclick=()=>{alt=!!k;renderMini();all('button',preview)[k].focus({preventScroll:true})}});
  }
  function change(i){
   if(active===i)return;
@@ -70,12 +64,15 @@ const workdesk=(()=>{
   one('span:last-child',next).textContent=home?'Scroll to explore':i===N?'Back to apps':'Next project';
   if(home){hint.textContent='Choose an app';return}
   const id=kinds[i-1],entry=cases[id];
-  alt=false;
   style(os,'light',entry.colour);style(os,'deep',entry.deep);
   appTitle.textContent=entry.title;counter.textContent='0'+i+' / 06';
   all('button',projectDock).forEach((b,j)=>{if(i===j+1)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
-  renderMini();
-  const cta=entry.repo?'<a class="paper-link" target="_blank" rel="noopener" href="https://github.com/anfas-kp/'+entry.repo+'"><svg class="icon"><use href="#github"/></svg>View on GitHub</a>':'<button class="paper-link" data-open="pause"><svg class="icon"><use href="#soundwave"/></svg>Try the speech demo</button>';
+  renderWallpaper();
+  const links=[];
+  if(entry.url)links.push('<a class="paper-link" target="_blank" rel="noopener noreferrer" href="'+entry.url+'"><svg class="icon"><use href="#world"/></svg>'+(entry.urlLabel||'Visit site')+'</a>');
+  if(entry.repo)links.push('<a class="paper-link" target="_blank" rel="noopener" href="https://github.com/anfas-kp/'+entry.repo+'"><svg class="icon"><use href="#github"/></svg>View on GitHub</a>');
+  else links.push('<button class="paper-link" data-open="pause"><svg class="icon"><use href="#soundwave"/></svg>Try the speech demo</button>');
+  const cta=links.join('');
   copy.innerHTML='<div class="byline">Project 0'+i+' <span>'+entry.type+'</span></div><h2>'+entry.heading+'</h2><p>'+entry.text+'</p><div class="stack-line">'+entry.tools.join(' · ')+'</div><div class="work-links">'+cta+'</div>';
   copy.classList.toggle('long-name',i>=5);
   style(copy,'accent',entry.colour)
@@ -99,8 +96,8 @@ const workdesk=(()=>{
   if(compact)style(stage,'cut',cap+'px');
   copy.style.opacity=1-step(.30,.51,Math.abs(delta));
   copy.style.translate='0 '+(-phase*23)+'px';
-  preview.style.transform='perspective(950px) translate3d('+(-phase*100)+'px,0,'+(phase*120)+'px) rotateY('+(phase*22)+'deg)';
-  preview.style.opacity=1-step(.35,.515,Math.abs(delta));
+  preview.style.transform='scale('+(1+Math.abs(phase)*.045)+')';
+  preview.style.opacity=1-step(.32,.515,Math.abs(delta));
   if(i&&Math.abs(scrollPos-i)<.44&&Math.abs(delta)<.23&&(!trip||autoTarget===i)&&track.getBoundingClientRect().top<1&&scrollY<top+track.offsetHeight-h*.82){
    const id=kinds[i-1];if(stage.dataset.last!==id){stage.dataset.last=id;Companion.visit(id)}
   }
